@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Castine Golf Club — Est. 1897</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green-900: #0d2b20;
+      --green-800: #163627;
+      --green-700: #1f4532;
+      --green-600: #2d5c42;
+      --green-500: #3d7a58;
+      --green-400: #5c9470;
+      --green-soft: #7aab8a;
+      --cream: #f0ede3;
+      --cream-2: #e8e4d8;
+      --cream-3: #e0dccf;
+      --text: #1e1e1e;
+      --text-muted: #6b6456;
+      --line: #ddd7cc;
+      --white: #ffffff;
+      --golf: #0B8043;
+      --tennis: #c9a100;
+      --social: #7b1fa2;
+      --yacht: #2d4db5;
+      --shadow: 0 20px 50px rgba(0,0,0,0.08);
+      --shadow-sm: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      transition: background .3s ease, box-shadow .3s ease;
+    }
+    .nav.scrolled {
+      background: rgba(13,43,32,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+    .nav-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+    .nav-brand-text strong {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: white;
+    }
+    .nav-brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all .18s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: white;
+      background: rgba(255,255,255,0.1);
+    }
+    .nav-links .nav-cta {
+      background: var(--green-500);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+    .nav-links .nav-cta:hover {
+      background: var(--green-400);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #1a3d2a;
+      background-image: url('https://i.imgur.com/AGBpmqs.jpeg');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5,20,12,0.45) 0%,
+        rgba(5,20,12,0.62) 60%,
+        rgba(5,20,12,0.80) 100%
+      );
+    }
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent 0%, #d4d4c4 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding: 0 20px;
+    }
+    .hero-crest {
+      width: 90px;
+      margin: 0 auto 24px;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 6.4rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 28px;
+      height: 50px;
+      border-radius: 5px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all .2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-white {
+      background: white;
+      color: var(--green-900);
+    }
+    .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+    .btn-outline {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.55);
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.85); transform: translateY(-1px); }
+    .btn-green {
+      background: var(--green-600);
+      color: white;
+    }
+    .btn-green:hover { background: var(--green-500); transform: translateY(-1px); }
+
+    /* ── HERO BULLETIN ── */
+    .hero-bulletin {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 780px;
+      width: 100%;
+    }
+    .hero-bulletin-cols {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(8,20,14,0.72) 0%, rgba(6,16,11,0.86) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(214, 195, 137, 0.22);
+      border-radius: 16px;
+      padding: 20px 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bulletin-cols::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(214,195,137,0.14), transparent 46%);
+      pointer-events: none;
+    }
+    .hero-bulletin-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: #f8f3e7;
+      letter-spacing: 0.05em;
+      text-align: center;
+      position: relative;
+    }
+    .hero-bulletin-rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(214,195,137,0), rgba(214,195,137,0.42), rgba(214,195,137,0));
+      position: relative;
+    }
+    .hero-bulletin-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+    }
+    .hero-bulletin-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.18);
+      align-self: stretch;
+      margin: 0 28px;
+      flex-shrink: 0;
+    }
+    .hero-bulletin-loading {
+      font-size: 0.82rem;
+      color: rgba(248,243,231,0.58);
+      font-style: italic;
+    }
+
+    /* Override strip column colors for hero (white on dark) */
+    .hero-bulletin .strip-col-label {
+      color: rgba(214,195,137,0.86);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      margin-bottom: 14px;
+    }
+    .hero-bulletin .strip-today-name { color: #ffffff; font-size: 0.92rem; }
+    .hero-bulletin .strip-today-time { color: rgba(248,243,231,0.56); }
+    .hero-bulletin .strip-up-date {
+      color: rgba(248,243,231,0.5);
+      font-size: 0.64rem;
+      min-width: 58px;
+    }
+    .hero-bulletin .strip-up-name {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.87rem;
+      letter-spacing: 0.01em;
+      white-space: normal;
+      line-height: 1.4;
+    }
+    .hero-bulletin-single { justify-content: center; }
+    .strip-upcoming-col-full { width: 100%; min-width: 0; }
+    .hero-bulletin-single .strip-up-events { width: 100%; gap: 2px; }
+    .hero-bulletin-single .strip-up-item {
+      justify-content: flex-start;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-bulletin-single .strip-up-item:last-child { border-bottom: none; padding-bottom: 1px; }
+    .hero-bulletin .strip-up-bar {
+      width: 3px;
+      height: 28px;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.15);
+    }
+    .hero-bulletin .strip-loading {
+      color: rgba(248,243,231,0.58);
+      font-style: italic;
+    }
+    .bulletin-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .bulletin-strip-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--green-900);
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+    .bulletin-strip-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--green-900);
+    }
+    .bulletin-strip-cols {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+    }
+    .bulletin-strip-divider-v {
+      width: 1px;
+      background: var(--line);
+      align-self: stretch;
+      margin: 0 32px;
+      flex-shrink: 0;
+    }
+    .bulletin-strip-link {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-500);
+      border-bottom: 1px solid var(--green-500);
+      transition: opacity .18s;
+    }
+    .bulletin-strip-link:hover { opacity: 0.7; }
+
+    /* Today column */
+    .strip-today-col { flex-shrink: 0; min-width: 200px; }
+    .strip-col-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-500);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .strip-today-events {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .strip-today-event {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .strip-today-bar {
+      width: 3px;
+      height: 28px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .strip-today-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .strip-today-time {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Upcoming column */
+    .strip-upcoming-col { flex-shrink: 0; min-width: 260px; }
+    .strip-up-events {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .strip-up-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .strip-up-bar {
+      width: 3px;
+      height: 24px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .strip-up-date {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      min-width: 46px;
+    }
+    .strip-up-name {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .strip-loading {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ── PAGE FADE ── */
+    .page-fade {
+      background: linear-gradient(to bottom,
+        #d4d4c4 0%,
+        #dcddd0 12%,
+        #e4e4d8 24%,
+        #f0ede3 44%
+      );
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── ACTIVITIES ── */
+    .activities {
+      padding: 96px 0 80px;
+    }
+    .section-eyebrow {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--green-500);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 400;
+      color: var(--green-900);
+      line-height: 1.08;
+      margin-bottom: 36px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.0rem;
+      font-weight: 300;
+      max-width: 560px;
+      margin: 0 auto 56px;
+      line-height: 1.6;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .activity-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      transition: transform .3s ease;
+    }
+    .activity-card:hover { transform: translateY(-4px); }
+    .activity-card-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .4s ease;
+    }
+    .activity-card:hover .activity-card-img { transform: scale(1.04); }
+    .activity-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,20,12,0.98) 0%, rgba(5,20,12,0.82) 50%, rgba(5,20,12,0.50) 100%);
+    }
+    /* Top label banner */
+    .activity-card-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+    }
+    .activity-card-top-accent {
+      width: 4px;
+      height: 28px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .activity-card-top-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: white;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    }
+    .activity-card-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 20px 24px;
+      color: white;
+      text-align: center;
+    }
+    .activity-card-accent {
+      display: none;
+    }
+    .activity-card-title {
+      display: none;
+    }
+    .activity-card-desc {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.95);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+    }
+    .activity-card-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .activity-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: white;
+      background: rgba(255,255,255,0.12);
+      transition: all .18s;
+    }
+    .activity-tag:hover { background: rgba(255,255,255,0.15); }
+
+    /* ── WEEKLY BULLETIN ── */
+    .bulletin {
+      padding: 80px 0;
+      background: var(--cream-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .bulletin-inner {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .bulletin-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 400;
+      color: var(--green-900);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+    .bulletin-left p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .bulletin-left .btn {
+      width: 100%;
+    }
+
+    .bulletin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .bulletin-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .bulletin-item:first-child { border-top: 1px solid var(--line); }
+    .bulletin-date {
+      text-align: center;
+    }
+    .bulletin-date-day {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .bulletin-date-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--green-700);
+    }
+    .bulletin-event {
+      padding-top: 4px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .bulletin-event::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--line);
+    }
+    .bulletin-event.golf::before { background: var(--golf); }
+    .bulletin-event.tennis::before { background: var(--tennis); }
+    .bulletin-event.social::before { background: var(--social); }
+    .bulletin-event.yacht::before { background: var(--yacht); }
+
+    .bulletin-event-time {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .bulletin-event-title {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .bulletin-event-loc {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+    .bulletin-empty, .bulletin-loading {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-style: italic;
+      padding: 24px 0;
+    }
+
+    /* ── CALENDAR HUB ── */
+    .calendar-hub {
+      padding: 96px 0;
+    }
+    .cal-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: start;
+      margin-top: 56px;
+    }
+    .cal-frame-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .cal-tab-bar { display:flex; gap:6px; padding:12px 12px 0; background:var(--green-900); flex-wrap:nowrap; align-items:flex-end; justify-content:center; }
+    .cal-tab { display:flex; align-items:center; gap:6px; padding:8px 12px; border-radius:6px 6px 0 0; border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:0.74rem; font-weight:600; color:white; letter-spacing:0.05em; opacity:0.7; transition:all .18s; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.15); border-bottom:none; white-space:nowrap; }
+    .cal-tab:hover { opacity:1; background:rgba(255,255,255,0.2); }
+    .cal-tab.active { opacity:1; background:rgba(255,255,255,0.95); color:var(--green-900); }
+    .cal-tab-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+    .cal-frame-header { padding:14px 24px; border-bottom:1px solid var(--line); text-align:center; background:var(--green-900); }
+    .cal-frame-title { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; color:white; }
+    .cal-frame-sub { font-size:0.78rem; color:rgba(255,255,255,0.6); margin-top:2px; }
+    iframe.cal-embed { width:100%; height:720px; border:0; display:block; background:white; }
+
+    /* Print panel styles */
+    .pcal-wrap { font-family:'Lato',sans-serif; background:#faf6ee; border:1px solid #c0b090; }
+    .pcal-hdr { background:#1a3050; display:flex; align-items:center; padding:12px 18px; }
+    .pcal-logo { width:44px; height:44px; filter:brightness(0) invert(1); opacity:0.9; }
+    .pcal-name { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:400; color:white; letter-spacing:0.05em; }
+    .pcal-sub { font-size:6.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:2px; }
+    .pcal-year { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:300; color:white; line-height:1; }
+    .pcal-season { font-size:6.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.4); text-align:right; margin-top:2px; }
+    .pcal-dow { display:grid; grid-template-columns:28px repeat(7,1fr); background:#1a3050; }
+    .pcal-dow-sp { background:#1a3050; }
+    .pcal-dow-h { padding:5px 4px; font-size:6.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:white; text-align:center; border-left:1px solid rgba(255,255,255,0.15); }
+    .pmrow { display:flex; border-bottom:2px solid #1a3050; }
+    .pmrow:last-child { border-bottom:none; }
+    .pmlabel { width:28px; flex-shrink:0; display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg); font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; letter-spacing:0.1em; color:white; }
+    .pml-jun { background:#3a6e48; } .pml-jul { background:#2a4a80; } .pml-aug { background:#8a6020; } .pml-sep { background:#6a3a20; }
+    .pmgrid { flex:1; display:flex; flex-direction:column; }
+    .pwrow { display:grid; grid-template-columns:repeat(7,1fr); border-bottom:1px solid #c8b898; min-height:70px; }
+    .pwrow:last-child { border-bottom:none; }
+    .pdc { border-right:1px solid #c8b898; padding:3px 4px; min-height:70px; }
+    .pdc:last-child { border-right:none; }
+    .pdc-jun { background:#eef8f0; } .pdc-jul { background:#eef2fc; } .pdc-aug { background:#fff8ec; } .pdc-sep { background:#fff4ec; } .pdc-other { background:#f4f0e8; }
+    .pdn { font-size:8px; font-weight:700; color:#1a3050; margin-bottom:2px; }
+    .pdc-other .pdn { color:#ccc; }
+    .pev { font-size:6.5px; line-height:1.35; margin-bottom:2px; }
+    .pcat-golf { color:#0B8043; font-weight:600; } .pcat-tennis { color:#9a7200; font-weight:600; } .pcat-yacht { color:#1a4a8a; font-weight:600; } .pcat-social { color:#7b1fa2; font-weight:600; } .pcat-all { color:#c0392b; font-weight:600; }
+    .pftr { background:#f0e8d8; border-top:2px solid #1a3050; padding:6px 18px; display:flex; justify-content:space-between; font-size:6px; color:#888; font-style:italic; }
+
+    .cal-sidebar { display:flex; flex-direction:column; gap:16px; }
+    .cal-subscribe-box { background:var(--green-900); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:30px 22px; }
+    .cal-subscribe-box h4 { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:400; color:white; margin-bottom:20px; text-align:center; }
+    .cal-full-main-btn { width:100%; padding:12px 10px; background:var(--green-700); color:white; border:none; border-radius:4px; font-family:'Jost',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; transition:background .18s; }
+    .cal-full-main-btn:hover { background:var(--green-600); }
+    .cal-sub-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cal-sub-btn {
+      display: block;
+      padding: 6px 0;
+      border-radius: 5px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+      transition: all .18s;
+    }
+    .cal-sub-btn.google {
+      background: var(--green-700);
+      color: white;
+    }
+    .cal-sub-btn.google:hover { background: var(--green-600); }
+    .cal-sub-btn.apple {
+      background: var(--green-700);
+      color: white;
+      border: none;
+    }
+    .cal-sub-btn.apple:hover { background: var(--green-600); }
+
+    /* ── QUICK LINKS ── */
+    .quicklinks {
+      padding: 80px 0;
+      background: var(--green-900);
+    }
+    .quicklinks .section-eyebrow { color: var(--green-soft); }
+    .quicklinks .section-title { color: white; }
+    .quicklinks .section-sub { color: rgba(255,255,255,0.6); }
+    .ql-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .ql-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 28px 22px;
+      transition: all .22s ease;
+      cursor: pointer;
+    }
+    .ql-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    .ql-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+    .ql-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .ql-desc {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      padding: 96px 0;
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background-color: #1a3d2a;
+      background-image: url('https://images.unsplash.com/photo-1592919505780-303950717480?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+    .about-copy .section-eyebrow { text-align: left; }
+    .about-copy .section-title { text-align: left; font-size: clamp(2rem, 3.5vw, 3rem); }
+    .about-copy p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.75;
+      margin-top: 20px;
+      margin-bottom: 32px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .about-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--green-700);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .about-stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--green-900);
+      color: white;
+      padding: 56px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .footer-logo {
+      width: 38px;
+      filter: brightness(0) invert(1);
+      opacity: 0.8;
+    }
+    .footer-brand-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .footer-tagline {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 10px;
+      transition: color .18s;
+    }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-address {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      text-align: right;
+    }
+
+    /* ── ACTIVITY CARD CALENDAR STRIP ── */
+    .activity-cal-strip {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(0,0,0,0.30);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .activity-cal-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .activity-cal-btns {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .activity-cal-btn {
+      flex: 1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 9px 10px;
+      border-radius: 5px;
+      transition: all .18s;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .activity-cal-btn.google {
+      background: var(--green-700);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .activity-cal-btn.google:hover { background: var(--green-600); }
+    .activity-cal-btn.apple {
+      background: var(--green-700);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .activity-cal-btn.apple:hover { background: var(--green-600); }
+
+    /* ── CAL SUBSCRIBE PANEL ── */
+    .cal-sub-cats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .cal-sub-cat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cal-sub-cat-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+    .cal-sub-cat-btns {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .cal-sub-cat-btns .cal-sub-btn {
+      flex: 1;
+    }
+    .cal-sub-warning { font-size:0.84rem; font-weight:500; color:rgba(255,255,255,0.9); line-height:1.8; padding:16px; background:rgba(255,200,0,0.15); border:1px solid rgba(255,200,0,0.3); border-radius:6px; text-align:center; margin-top:24px; }
+    .cal-sub-warning strong { color:white; }
+
+    .nav-hamburger { display: none; }
+
+    /* ── CAL PICKER ── */
+    .cal-sub-full { margin-bottom:20px; display:flex; justify-content:center; }
+    .cal-sub-divider { text-align:center; font-size:0.82rem; font-weight:500; color:rgba(255,255,255,0.7); margin:26px 0 20px; }
+    .cal-picker { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px; }
+    .cal-pick-row { display:flex; align-items:center; gap:10px; cursor:pointer; }
+    .cal-pick-check { width:20px; height:20px; accent-color:var(--green-600); cursor:pointer; flex-shrink:0; }
+    .cal-pick-label { flex:1; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:white; padding:12px 10px; border-radius:4px; }
+    .cal-pick-actions { display:flex; flex-direction:column; gap:12px; }
+    .cal-pick-btn { display:block; width:100%; padding:13px; border-radius:6px; font-size:0.8rem; font-weight:700; text-align:center; transition:all .18s; background:var(--green-700); color:white; }
+    .cal-pick-btn:hover { background:var(--green-600); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .activity-grid { grid-template-columns: repeat(2, 1fr); }
+      .ql-grid { grid-template-columns: repeat(2, 1fr); }
+      .cal-layout { grid-template-columns: 1fr; }
+      .cal-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      /* NAV - hamburger */
+      .nav-inner { padding: 0 20px; height: 68px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 68px 0 0 0;
+        background: rgba(13,43,32,0.98);
+        backdrop-filter: blur(12px);
+        padding: 32px 28px;
+        gap: 6px;
+        z-index: 99;
+        align-items: flex-start;
+      }
+      .nav-links.open a {
+        font-size: 1.1rem;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        width: 100%;
+        letter-spacing: 0.1em;
+      }
+      .nav-links.open .nav-cta {
+        margin-top: 12px;
+        width: 100%;
+        text-align: center;
+        border-bottom: none;
+        background: var(--green-500);
+        padding: 14px;
+        border-radius: 8px;
+      }
+      .nav-hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        cursor: pointer;
+        padding: 8px;
+        border: none;
+        background: none;
+      }
+      .nav-hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: white;
+        border-radius: 2px;
+        transition: all .25s ease;
+      }
+      .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+      .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+      /* HERO */
+      .hero { min-height: 100svh; }
+      .hero-crest { width: 70px; margin-bottom: 16px; }
+      .hero h1 { font-size: 3rem; }
+      .hero-tagline { font-size: 0.95rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero-buttons .btn { width: 240px; }
+
+      /* BULLETIN STRIP */
+      .bulletin-strip { padding: 20px 0; }
+      .bulletin-strip-inner { padding: 0 18px; }
+      .bulletin-strip-cols { flex-direction: column; gap: 20px; width: 100%; }
+      .bulletin-strip-divider-v { display: none !important; }
+      .strip-today-col, .strip-upcoming-col { min-width: unset; width: 100%; }
+      /* ACTIVITIES */
+      .activities { padding: 60px 0 48px; }
+      .activity-grid { grid-template-columns: 1fr; gap: 16px; }
+      .activity-card { aspect-ratio: 4/3; }
+
+      /* BULLETIN */
+      .bulletin { padding: 56px 0; }
+      .bulletin-inner { grid-template-columns: 1fr; gap: 32px; }
+      .bulletin-left h2 { font-size: 2.4rem; }
+      .bulletin-left .btn { width: auto; display: inline-flex; }
+
+      /* CALENDAR HUB */
+      .calendar-hub { padding: 56px 0; }
+      .cal-layout { grid-template-columns: 1fr; }
+      .cal-sidebar { grid-template-columns: 1fr; }
+      .cal-embed { height: 520px; }
+      .cal-picker { grid-template-columns: 1fr 1fr; }
+
+      /* QUICK LINKS */
+      .quicklinks { padding: 56px 0; }
+      .ql-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .ql-card { padding: 20px 16px; }
+
+      /* ABOUT */
+      .about-strip { padding: 56px 0; }
+      .about-inner { grid-template-columns: 1fr; gap: 32px; }
+      .about-img { aspect-ratio: 16/9; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+      .about-copy .section-title { font-size: 2rem; }
+
+      /* FOOTER */
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .footer-address { text-align: center; }
+
+      .wrap { padding: 0 18px; }
+      .section-title { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner { padding: 0 16px; }
+      .hero h1 { font-size: 2.6rem; }
+      .ql-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+      .about-stats { gap: 12px; }
+      .about-stat-num { font-size: 2rem; }
+      .cal-picker { grid-template-columns: 1fr; }
+      .activity-card { aspect-ratio: 3/2; }
+      .bulletin-strip-events .strip-event:nth-child(n+2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="https://i.imgur.com/8upUrzc.png" alt="Castine Golf Club" class="nav-logo">
+        <div class="nav-brand-text">
+          <strong>Castine Golf Club</strong>
+          <span>Est. 1897 · Coastal Maine</span>
+        </div>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#golf" onclick="closeNav()">Golf</a>
+        <a href="#tennis" onclick="closeNav()">Tennis</a>
+        <a href="#yacht" onclick="closeNav()">Yacht</a>
+        <a href="#calendar-hub" onclick="closeNav()">Calendar</a>
+        <a href="#about" onclick="closeNav()">About</a>
+        <a href="https://www.castinegolfclub.com/members-only/" class="nav-cta" onclick="closeNav()">Members</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-content">
+      <img src="https://i.imgur.com/8upUrzc.png" alt="Castine Golf Club crest" class="hero-crest">
+      <div class="hero-kicker">Est. 1897 &nbsp;·&nbsp; Castine, Maine</div>
+      <h1>Castine<br>Golf Club</h1>
+      <p class="hero-tagline">Golf, Tennis & Yacht on the shores of Penobscot Bay.</p>
+      <div class="hero-buttons">
+        <a href="https://www.castinegolfclub.com/members-only/" class="btn btn-white">Member Login</a>
+        <a href="#calendar-hub" class="btn btn-outline">View Full Calendar</a>
+      </div>
+
+      <!-- INLINE BULLETIN -->
+      <div class="hero-bulletin">
+        <div class="hero-bulletin-cols">
+                    <div class="hero-bulletin-heading">This Week at the Club</div>
+          <div style="font-size:0.62rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:rgba(214,195,137,0.72);text-align:center;position:relative;">Club Calendar · Next 7 Days</div>
+          <div class="hero-bulletin-rule"></div>
+          <div class="hero-bulletin-inner hero-bulletin-single">
+            <div class="strip-upcoming-col strip-upcoming-col-full" id="stripUpcoming">
+              <span class="hero-bulletin-loading">Loading…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="activities page-fade" id="activities">
+    <div class="wrap">
+      <div class="section-eyebrow">Membership Activities</div>
+      <h2 class="section-title">Golf · Tennis · Yacht · Social</h2>
+
+      <div class="activity-grid">
+
+        <div class="activity-card">
+          <div class="activity-card-img" style="background-color:#1a3d2a; background-image: url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="activity-card-overlay"></div>
+          <div class="activity-card-top">
+            <div class="activity-card-top-accent" style="background:var(--golf)"></div>
+            <div class="activity-card-top-title">Golf</div>
+          </div>
+          <div class="activity-card-body">
+            <div class="activity-card-accent" style="background: var(--golf)"></div>
+            <div class="activity-card-title">Golf</div>
+            <div class="activity-card-desc">A challenging 9-hole par 35 course designed by Willie Park Jr. in 1921, with stunning views of Castine Harbor and Blue Hill.</div>
+            <div class="activity-card-links">
+              <a href="https://www.castinegolfclub.com/golf-info/" class="activity-tag">Course Info</a>
+              <a href="https://www.castinegolfclub.com/lessons-clinics/" class="activity-tag">Lessons</a>
+              <a href="https://www.castinegolfclub.com/golf-rates/" class="activity-tag">Rates</a>
+            </div>
+            <div class="activity-cal-strip">
+              <span class="activity-cal-label">📅 Subscribe to Golf Calendar</span>
+              <div class="activity-cal-btns">
+                <a href="https://calendar.google.com/calendar/u/0?cid=a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f@group.calendar.google.com" class="activity-cal-btn google" target="_blank" rel="noopener">Google</a>
+                <a href="https://calendar.google.com/calendar/ical/a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com/public/basic.ics" class="activity-cal-btn apple" target="_blank" rel="noopener">Apple / Outlook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div class="activity-card-img" style="background-color:#3d2e0a; background-image: url('https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="activity-card-overlay"></div>
+          <div class="activity-card-top">
+            <div class="activity-card-top-accent" style="background:var(--tennis)"></div>
+            <div class="activity-card-top-title">Tennis</div>
+          </div>
+          <div class="activity-card-body">
+            <div class="activity-card-accent" style="background: var(--tennis)"></div>
+            <div class="activity-card-title">Tennis</div>
+            <div class="activity-card-desc">Four Har-Tru courts with daily lessons and clinics for youth and adults of all ages and skill levels.</div>
+            <div class="activity-card-links">
+              <a href="https://www.castinegolfclub.com/tennis-info/" class="activity-tag">Court Info</a>
+              <a href="https://www.castinegolfclub.com/tennis-lessons-clinics/" class="activity-tag">Clinics</a>
+              <a href="https://www.castinegolfclub.com/tennis-rates/" class="activity-tag">Rates</a>
+            </div>
+            <div class="activity-cal-strip">
+              <span class="activity-cal-label">📅 Subscribe to Tennis Calendar</span>
+              <div class="activity-cal-btns">
+                <a href="https://calendar.google.com/calendar/u/0?cid=9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e@group.calendar.google.com" class="activity-cal-btn google" target="_blank" rel="noopener">Google</a>
+                <a href="https://calendar.google.com/calendar/ical/9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com/public/basic.ics" class="activity-cal-btn apple" target="_blank" rel="noopener">Apple / Outlook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div class="activity-card-img" style="background-color:#0d1f3d; background-image: url('https://images.unsplash.com/photo-1540946485063-a40da27545f8?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="activity-card-overlay"></div>
+          <div class="activity-card-top">
+            <div class="activity-card-top-accent" style="background:var(--yacht)"></div>
+            <div class="activity-card-top-title">Yacht</div>
+          </div>
+          <div class="activity-card-body">
+            <div class="activity-card-accent" style="background: var(--yacht)"></div>
+            <div class="activity-card-title">Yacht</div>
+            <div class="activity-card-desc">Access to the largest bay in Maine with a summer-long junior and adult sailing program open to all skill levels.</div>
+            <div class="activity-card-links">
+              <a href="https://www.castinegolfclub.com/yacht-club/" class="activity-tag">Yacht Club</a>
+              <a href="https://www.castinegolfclub.com/lessons-clinics-races/" class="activity-tag">Racing</a>
+              <a href="https://www.castinegolfclub.com/visiting-the-club/" class="activity-tag">Visiting</a>
+            </div>
+            <div class="activity-cal-strip">
+              <span class="activity-cal-label">📅 Subscribe to Yacht Calendar</span>
+              <div class="activity-cal-btns">
+                <a href="https://calendar.google.com/calendar/u/0?cid=c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0@group.calendar.google.com" class="activity-cal-btn google" target="_blank" rel="noopener">Google</a>
+                <a href="https://calendar.google.com/calendar/ical/c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com/public/basic.ics" class="activity-cal-btn apple" target="_blank" rel="noopener">Apple / Outlook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div class="activity-card-img" style="background-color:#3b1054; background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="activity-card-overlay"></div>
+          <div class="activity-card-top">
+            <div class="activity-card-top-accent" style="background:var(--social)"></div>
+            <div class="activity-card-top-title">Social</div>
+          </div>
+          <div class="activity-card-body">
+            <div class="activity-card-accent" style="background: var(--social)"></div>
+            <div class="activity-card-title">Social</div>
+            <div class="activity-card-desc">Dinners, gatherings, and member events throughout the season — bringing the Castine community together.</div>
+            <div class="activity-card-links">
+              <a href="https://www.castinegolfclub.com/events-calendar/" class="activity-tag">Events</a>
+              <a href="https://www.castinegolfclub.com/members-only/#dining" class="activity-tag">Dining</a>
+              <a href="https://www.castinegolfclub.com/seasonal-calendar/" class="activity-tag">Calendar</a>
+            </div>
+            <div class="activity-cal-strip">
+              <span class="activity-cal-label">📅 Subscribe to Social Calendar</span>
+              <div class="activity-cal-btns">
+                <a href="https://calendar.google.com/calendar/render?cid=3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com" class="activity-cal-btn google" target="_blank" rel="noopener">Google</a>
+                <a href="https://calendar.google.com/calendar/ical/3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com/public/basic.ics" class="activity-cal-btn apple" target="_blank" rel="noopener">Apple / Outlook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR HUB -->
+  <section class="calendar-hub" id="calendar-hub">
+    <div class="wrap">
+      <div class="section-eyebrow">Club Calendar</div>
+      <h2 class="section-title">Full Calendar Hub</h2>
+      <p class="section-sub">Switch between all club calendars instantly. Subscribe in Google, Apple, or Outlook.</p>
+
+      <div class="cal-layout">
+        <div class="cal-frame-card">
+          <div class="cal-tab-bar">
+            <button class="cal-tab active" id="hp-tab-full" onclick="hpSwitchCal('full',this)"><div class="cal-tab-dot" style="background:#7aab8a"></div>All Events</button>
+            <button class="cal-tab" id="hp-tab-golf" onclick="hpSwitchCal('golf',this)"><div class="cal-tab-dot" style="background:#0B8043"></div>Golf</button>
+            <button class="cal-tab" id="hp-tab-tennis" onclick="hpSwitchCal('tennis',this)"><div class="cal-tab-dot" style="background:#c9a100"></div>Tennis</button>
+            <button class="cal-tab" id="hp-tab-yacht" onclick="hpSwitchCal('yacht',this)"><div class="cal-tab-dot" style="background:#2d4db5"></div>Yacht</button>
+            <button class="cal-tab" id="hp-tab-social" onclick="hpSwitchCal('social',this)"><div class="cal-tab-dot" style="background:#7b1fa2"></div>Social</button>
+            <button class="cal-tab" id="hp-tab-print" onclick="hpSwitchToPrint(this)"><div class="cal-tab-dot" style="background:#c0392b"></div>Special Events</button>
+          </div>
+          <div class="cal-frame-header">
+            <div class="cal-frame-title" id="hpCalTitle">Full Club Calendar</div>
+            <div class="cal-frame-sub" id="hpCalSub">All upcoming club events</div>
+          </div>
+          <iframe id="hpCalFrame" class="cal-embed"
+            src="https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&src=a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com&src=c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com&src=3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com&src=9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com&color=%230B8043&color=%233F51B5&color=%238E24AA&color=%23F6BF26">
+          </iframe>
+
+          <!-- SPECIAL EVENTS PRINT PANEL -->
+          <div id="hpPrintPanel" style="display:none; background:white; padding:20px; position:relative;">
+            <div style="display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:16px;">
+              <button onclick="hpClosePrint()" style="padding:8px 16px;background:#1a3050;color:white;border:none;border-radius:5px;font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;">← Back to Calendar</button>
+              <button onclick="window.print()" style="padding:9px 20px;background:#2d5c42;color:white;border:none;border-radius:5px;font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;">🖨 Print / Save as PDF</button>
+            </div>
+            <div class="pcal-wrap">
+<div class="pcal-hdr">
+  <div style="display:flex;align-items:center;gap:12px;width:33%;"><img src="https://i.imgur.com/8upUrzc.png" class="pcal-logo" alt="CGC"></div>
+  <div style="width:33%;text-align:center;"><div class="pcal-name">Castine Golf Club</div><div class="pcal-sub">Special Events Calendar · Golf · Tennis · Yacht · Social</div></div>
+  <div style="width:33%;text-align:right;"><div class="pcal-year">2026</div><div class="pcal-season">Summer Season</div></div>
+</div>
+<div class="pcal-dow"><div class="pcal-dow-sp"></div><div class="pcal-dow-h">Monday</div><div class="pcal-dow-h">Tuesday</div><div class="pcal-dow-h">Wednesday</div><div class="pcal-dow-h">Thursday</div><div class="pcal-dow-h">Friday</div><div class="pcal-dow-h">Saturday</div><div class="pcal-dow-h">Sunday</div></div>
+<div class="pmrow"><div class="pmlabel pml-jun">JUNE</div><div class="pmgrid">
+<div class="pwrow"><div class="pdc pdc-jun"><div class="pdn">1</div></div><div class="pdc pdc-jun"><div class="pdn">2</div></div><div class="pdc pdc-jun"><div class="pdn">3</div></div><div class="pdc pdc-jun"><div class="pdn">4</div></div><div class="pdc pdc-jun"><div class="pdn">5</div></div><div class="pdc pdc-jun"><div class="pdn">6</div></div><div class="pdc pdc-jun"><div class="pdn">7</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jun"><div class="pdn">8</div></div><div class="pdc pdc-jun"><div class="pdn">9</div></div><div class="pdc pdc-jun"><div class="pdn">10</div></div><div class="pdc pdc-jun"><div class="pdn">11</div></div><div class="pdc pdc-jun"><div class="pdn">12</div></div><div class="pdc pdc-jun"><div class="pdn">13</div></div><div class="pdc pdc-jun"><div class="pdn">14</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jun"><div class="pdn">15</div></div><div class="pdc pdc-jun"><div class="pdn">16</div><div class="pev pcat-tennis">Tennis · Ladies Day Begins · 3 pm</div></div><div class="pdc pdc-jun"><div class="pdn">17</div></div><div class="pdc pdc-jun"><div class="pdn">18</div></div><div class="pdc pdc-jun"><div class="pdn">19</div><div class="pev pcat-tennis">Tennis · Men's Day Begins · 3 pm</div></div><div class="pdc pdc-jun"><div class="pdn">20</div></div><div class="pdc pdc-jun"><div class="pdn">21</div><div class="pev pcat-social">All Members · Opening Cocktail Party · 5:30 pm @ CGC</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jun"><div class="pdn">22</div><div class="pev pcat-all">All · Youth Programs Begin</div></div><div class="pdc pdc-jun"><div class="pdn">23</div></div><div class="pdc pdc-jun"><div class="pdn">24</div></div><div class="pdc pdc-jun"><div class="pdn">25</div><div class="pev pcat-social">All Members · Potluck Dinner · 6 pm @ CGC</div></div><div class="pdc pdc-jun"><div class="pdn">26</div></div><div class="pdc pdc-jun"><div class="pdn">27</div><div class="pev pcat-yacht">Yacht · Opening Meeting &amp; Potluck · 6 pm @ CYC</div></div><div class="pdc pdc-jun"><div class="pdn">28</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jun"><div class="pdn">29</div></div><div class="pdc pdc-jun"><div class="pdn">30</div></div><div class="pdc pdc-other"><div class="pdn">1</div><div class="pev pcat-golf">Golf · Blair Cup Begins · July 1–31</div></div><div class="pdc pdc-other"><div class="pdn">2</div></div><div class="pdc pdc-other"><div class="pdn">3</div></div><div class="pdc pdc-other"><div class="pdn">4</div><div class="pev pcat-golf">Golf · Flag Tournament · All Day</div></div><div class="pdc pdc-other"><div class="pdn">5</div><div class="pev pcat-social">All Members · New Member Cocktail Party · 5:30 pm</div></div></div>
+</div></div>
+<div class="pmrow"><div class="pmlabel pml-jul">JULY</div><div class="pmgrid">
+<div class="pwrow"><div class="pdc pdc-other"><div class="pdn">29</div></div><div class="pdc pdc-other"><div class="pdn">30</div></div><div class="pdc pdc-jul"><div class="pdn">1</div><div class="pev pcat-golf">Golf · Blair Cup, Men's &amp; Ladies' Four-Ball · July 1–31</div></div><div class="pdc pdc-jul"><div class="pdn">2</div></div><div class="pdc pdc-jul"><div class="pdn">3</div></div><div class="pdc pdc-jul"><div class="pdn">4</div><div class="pev pcat-golf">Golf · Flag Tournament · All Day</div></div><div class="pdc pdc-jul"><div class="pdn">5</div><div class="pev pcat-social">All Members · New Member Cocktail Party · 5:30 pm</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jul"><div class="pdn">6</div></div><div class="pdc pdc-jul"><div class="pdn">7</div></div><div class="pdc pdc-jul"><div class="pdn">8</div><div class="pev pcat-golf">Golf · Eggemoggin Cup · 9 am @ Deer Isle</div></div><div class="pdc pdc-jul"><div class="pdn">9</div><div class="pev pcat-social">All Members · Potluck Dinner · 6 pm @ CGC</div></div><div class="pdc pdc-jul"><div class="pdn">10</div></div><div class="pdc pdc-jul"><div class="pdn">11</div><div class="pev pcat-tennis">Tennis · Wimbledon Lunch &amp; Cocktails</div><div class="pev pcat-yacht">Yacht · Hogs &amp; Halyards · 6 pm @ CYC</div></div><div class="pdc pdc-jul"><div class="pdn">12</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jul"><div class="pdn">13</div></div><div class="pdc pdc-jul"><div class="pdn">14</div><div class="pev pcat-golf">Golf · Ladies Tri Club · 9 am @ Deer Isle</div><div class="pev pcat-yacht">Yacht · Lord Nelson Model Boat Race · 5:30 pm @ CYC</div></div><div class="pdc pdc-jul"><div class="pdn">15</div></div><div class="pdc pdc-jul"><div class="pdn">16</div></div><div class="pdc pdc-jul"><div class="pdn">17</div></div><div class="pdc pdc-jul"><div class="pdn">18</div></div><div class="pdc pdc-jul"><div class="pdn">19</div><div class="pev pcat-all">All Members · British Open Brunch · 10 am @ CGC</div><div class="pev pcat-tennis">Tennis · Wooden Racquet Tournament · afternoon</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jul"><div class="pdn">20</div></div><div class="pdc pdc-jul"><div class="pdn">21</div></div><div class="pdc pdc-jul"><div class="pdn">22</div></div><div class="pdc pdc-jul"><div class="pdn">23</div><div class="pev pcat-tennis">Tennis · Championships Begin</div></div><div class="pdc pdc-jul"><div class="pdn">24</div><div class="pev pcat-all">All Members · Pond Island Lobster Bake · 11 am</div></div><div class="pdc pdc-jul"><div class="pdn">25</div><div class="pev pcat-golf">Golf · Club Championships · 8 am both days</div></div><div class="pdc pdc-jul"><div class="pdn">26</div><div class="pev pcat-golf">Golf · Club Championships (continued)</div></div></div>
+<div class="pwrow"><div class="pdc pdc-jul"><div class="pdn">27</div></div><div class="pdc pdc-jul"><div class="pdn">28</div></div><div class="pdc pdc-jul"><div class="pdn">29</div><div class="pev pcat-golf">Golf · Junior Championships · 3 pm @ CGC</div><div class="pev pcat-yacht">Yacht · Castine Classic Cocktail Party · 5:30 pm @ CYC</div></div><div class="pdc pdc-jul"><div class="pdn">30</div><div class="pev pcat-yacht">Yacht · Castine Classic Race to Camden</div></div><div class="pdc pdc-jul"><div class="pdn">31</div><div class="pev pcat-yacht">Yacht · Junior Sailing Dance · 6–8:30 pm @ CYC</div></div><div class="pdc pdc-other"><div class="pdn">1</div></div><div class="pdc pdc-other"><div class="pdn">2</div></div></div>
+</div></div>
+<div class="pmrow"><div class="pmlabel pml-aug">AUG</div><div class="pmgrid">
+<div class="pwrow"><div class="pdc pdc-other"><div class="pdn">27</div></div><div class="pdc pdc-other"><div class="pdn">28</div></div><div class="pdc pdc-other"><div class="pdn">29</div></div><div class="pdc pdc-other"><div class="pdn">30</div></div><div class="pdc pdc-other"><div class="pdn">31</div></div><div class="pdc pdc-aug"><div class="pdn">1</div><div class="pev pcat-golf">Golf · Roger's, Hubbard &amp; Parent-Child Begin · Aug 1–31</div><div class="pev pcat-golf">Golf · WPJ Member/Guest · Tee times TBA</div></div><div class="pdc pdc-aug"><div class="pdn">2</div><div class="pev pcat-golf">Golf · WPJ Member/Guest (continued)</div></div></div>
+<div class="pwrow"><div class="pdc pdc-aug"><div class="pdn">3</div></div><div class="pdc pdc-aug"><div class="pdn">4</div><div class="pev pcat-yacht">Yacht · Cardboard Boat Race · 4:30 pm @ CYC</div></div><div class="pdc pdc-aug"><div class="pdn">5</div><div class="pev pcat-golf">Golf · Battle of the Sexes · 9 am @ CGC</div></div><div class="pdc pdc-aug"><div class="pdn">6</div><div class="pev pcat-golf">Golf · Callaway Demo Day · 8 am–12 pm</div></div><div class="pdc pdc-aug"><div class="pdn">7</div></div><div class="pdc pdc-aug"><div class="pdn">8</div><div class="pev pcat-all">All Members · Eaton Lobster Stew Dinner · 6 pm @ CYC</div></div><div class="pdc pdc-aug"><div class="pdn">9</div></div></div>
+<div class="pwrow"><div class="pdc pdc-aug"><div class="pdn">10</div></div><div class="pdc pdc-aug"><div class="pdn">11</div><div class="pev pcat-tennis">Tennis · CGC vs Blue Hill · 9:30 am @ Blue Hill</div></div><div class="pdc pdc-aug"><div class="pdn">12</div></div><div class="pdc pdc-aug"><div class="pdn">13</div></div><div class="pdc pdc-aug"><div class="pdn">14</div><div class="pev pcat-yacht">Yacht · Youth Sailing Program Ends</div><div class="pev pcat-all">All Members · Junior Awards · 4:30 pm @ CGC</div></div><div class="pdc pdc-aug"><div class="pdn">15</div><div class="pev pcat-golf">Golf · Superintendent's Revenge · 9 am @ CGC</div></div><div class="pdc pdc-aug"><div class="pdn">16</div><div class="pev pcat-all">All Members · Annual Meeting &amp; Awards · 5 pm</div></div></div>
+<div class="pwrow"><div class="pdc pdc-aug"><div class="pdn">17</div></div><div class="pdc pdc-aug"><div class="pdn">18</div></div><div class="pdc pdc-aug"><div class="pdn">19</div></div><div class="pdc pdc-aug"><div class="pdn">20</div></div><div class="pdc pdc-aug"><div class="pdn">21</div></div><div class="pdc pdc-aug"><div class="pdn">22</div></div><div class="pdc pdc-aug"><div class="pdn">23</div></div></div>
+<div class="pwrow"><div class="pdc pdc-aug"><div class="pdn">24</div></div><div class="pdc pdc-aug"><div class="pdn">25</div></div><div class="pdc pdc-aug"><div class="pdn">26</div></div><div class="pdc pdc-aug"><div class="pdn">27</div></div><div class="pdc pdc-aug"><div class="pdn">28</div></div><div class="pdc pdc-aug"><div class="pdn">29</div><div class="pev pcat-yacht">Yacht · Closing Meeting &amp; Potluck · 6 pm @ CYC</div></div><div class="pdc pdc-aug"><div class="pdn">30</div></div></div>
+<div class="pwrow"><div class="pdc pdc-aug"><div class="pdn">31</div></div><div class="pdc pdc-other"><div class="pdn">1</div></div><div class="pdc pdc-other"><div class="pdn">2</div><div class="pev pcat-golf">Golf · Ryder Cup · 9 am</div></div><div class="pdc pdc-other"><div class="pdn">3</div></div><div class="pdc pdc-other"><div class="pdn">4</div></div><div class="pdc pdc-other"><div class="pdn">5</div><div class="pev pcat-golf">Golf · FLOG Tournament · 9 am</div></div><div class="pdc pdc-other"><div class="pdn">6</div></div></div>
+</div></div>
+<div class="pmrow"><div class="pmlabel pml-sep">S</div><div class="pmgrid">
+<div class="pwrow"><div class="pdc pdc-other"><div class="pdn">31</div></div><div class="pdc pdc-sep"><div class="pdn">1</div><div class="pev" style="color:#c0392b;font-weight:700;font-size:6.5px;">Labor Day</div></div><div class="pdc pdc-sep"><div class="pdn">2</div><div class="pev pcat-golf">Golf · Ryder Cup · 9 am</div></div><div class="pdc pdc-sep"><div class="pdn">3</div></div><div class="pdc pdc-sep"><div class="pdn">4</div></div><div class="pdc pdc-sep"><div class="pdn">5</div><div class="pev pcat-golf">Golf · FLOG Tournament · 9 am</div></div><div class="pdc pdc-sep"><div class="pdn">6</div></div></div>
+</div></div>
+<div class="pftr"><div>For event details, check weekly newsletters from <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ef86818980af8c8e9c9b86818a888083898c839a8dc18c8082">[email&#160;protected]</a></div><div>Questions? 202.326.8844 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="046d6a626b44676577706d6a61636b6862676871662a676b69">[email&#160;protected]</a></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-sidebar">
+          <div class="cal-subscribe-box">
+            <h4>📅 Subscribe to a Calendar</h4>
+
+            <div class="cal-sub-full" style="margin-bottom:20px;display:flex;justify-content:center;">
+              <div style="width:60%;">
+                <button class="cal-full-main-btn" onclick="hpToggleDropdown()">📅 Full Calendar</button>
+                <div id="hpFullDropdown" style="display:none;background:var(--green-700);border-radius:8px;overflow:hidden;margin-top:4px;">
+                  <a href="https://calendar.google.com/calendar/render?cid=249beec5ed1711b08f216aad2cf06f10c9076f389fb0c9150f5468df0fdd5837%40group.calendar.google.com" target="_blank" class="cal-pick-btn" style="display:block;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.1);">📅 Subscribe Full Calendar → Google</a>
+                  <a href="https://calendar.google.com/calendar/ical/249beec5ed1711b08f216aad2cf06f10c9076f389fb0c9150f5468df0fdd5837%40group.calendar.google.com/public/basic.ics" target="_blank" class="cal-pick-btn" style="display:block;border-radius:0;">📅 Subscribe Full Calendar → Apple / Outlook</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="cal-sub-divider"><strong>👇 Or subscribe to only the calendars you want below 👇</strong></div>
+
+            <div class="cal-picker">
+              <label class="cal-pick-row">
+                <input type="checkbox" class="hp-pick-check" data-google="a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f" data-ical="a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com">
+                <span class="cal-pick-label" style="background:#0B8043">⛳ Golf</span>
+              </label>
+              <label class="cal-pick-row">
+                <input type="checkbox" class="hp-pick-check" data-google="9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e" data-ical="9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com">
+                <span class="cal-pick-label" style="background:#b8960a">🎾 Tennis</span>
+              </label>
+              <label class="cal-pick-row">
+                <input type="checkbox" class="hp-pick-check" data-google="c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0" data-ical="c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com">
+                <span class="cal-pick-label" style="background:#2d4db5">⚓ Yacht</span>
+              </label>
+              <label class="cal-pick-row">
+                <input type="checkbox" class="hp-pick-check" data-google="3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546" data-ical="3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com">
+                <span class="cal-pick-label" style="background:#7b1fa2">🍷 Social</span>
+              </label>
+            </div>
+
+            <div class="cal-pick-actions">
+              <a href="#" class="cal-pick-btn" id="hpPickGoogle" style="display:none" target="_blank">📅 Subscribe Selected → Google</a>
+              <a href="#" class="cal-pick-btn" id="hpPickApple" style="display:none" target="_blank">📅 Subscribe Selected → Apple / Outlook</a>
+            </div>
+
+            <div class="cal-sub-warning" style="margin-top:20px;">
+              <div style="font-size:1.1rem;margin-bottom:5px;">⚠️ <strong>IMPORTANT</strong> ⚠️</div>
+              <div>Subscribing to Full + individual calendars creates duplicates.</div>
+              <div><strong>Choose Full OR Individual(s) — not both!</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="quicklinks">
+    <div class="wrap">
+      <div class="section-eyebrow">Member Services</div>
+      <h2 class="section-title" style="color:white">Quick Access</h2>
+      <p class="section-sub">Everything members need, in one place.</p>
+      <div class="ql-grid">
+        <a href="#" class="ql-card">
+          <div class="ql-icon">💳</div>
+          <div class="ql-title">Pay Dues & Fees</div>
+          <div class="ql-desc">View your statement balance and pay your annual dues online.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">📋</div>
+          <div class="ql-title">Register for Programs</div>
+          <div class="ql-desc">Sign up for golf, tennis, and yacht programs and clinics.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">👥</div>
+          <div class="ql-title">Member Directory</div>
+          <div class="ql-desc">Look up fellow members and their contact information.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">🏆</div>
+          <div class="ql-title">Tournaments & Events</div>
+          <div class="ql-desc">Register for upcoming tournaments across all three clubs.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">🍽️</div>
+          <div class="ql-title">Social & Dining</div>
+          <div class="ql-desc">Reserve for club dinners, socials, and private events.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">📞</div>
+          <div class="ql-title">Contact the Club</div>
+          <div class="ql-desc">Reach the pro shop, tennis desk, or club office directly.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">🏠</div>
+          <div class="ql-title">Rental Opportunities</div>
+          <div class="ql-desc">Explore seasonal cottage and rental options for members.</div>
+        </a>
+        <a href="#" class="ql-card">
+          <div class="ql-icon">🛒</div>
+          <div class="ql-title">Club Shop</div>
+          <div class="ql-desc">Shop for club gear, apparel, and merchandise online.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-strip" id="about">
+    <div class="wrap">
+      <div class="about-inner">
+        <div class="about-img"></div>
+        <div class="about-copy">
+          <div class="section-eyebrow">About the Club</div>
+          <h2 class="section-title">A Coastal Maine Tradition Since 1897</h2>
+          <p>Perched at the mouth of Penobscot Bay, the Castine Golf Club has welcomed members and their guests for over a century. We offer golf, tennis, and yachting in one of the most beautiful settings in North America — the historic village of Castine, Maine.</p>
+          <div class="about-stats">
+            <div>
+              <div class="about-stat-num">127</div>
+              <div class="about-stat-label">Years of History</div>
+            </div>
+            <div>
+              <div class="about-stat-num">9</div>
+              <div class="about-stat-label">Hole Golf Course</div>
+            </div>
+            <div>
+              <div class="about-stat-num">4</div>
+              <div class="about-stat-label">Har-Tru Courts</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a href="https://www.castinegolfclub.com/history/" class="btn btn-green">Club History</a>
+            <a href="https://www.castinegolfclub.com/memberships/" class="btn" style="background:var(--cream-2);color:var(--green-900);border:1px solid var(--line)">Memberships</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <img src="https://i.imgur.com/8upUrzc.png" alt="Castine Golf Club" class="footer-logo">
+            <span class="footer-brand-name">Castine Golf Club</span>
+          </div>
+          <div class="footer-tagline">Golf · Tennis · Yacht<br>Castine, Maine · Est. 1897</div>
+        </div>
+        <div class="footer-col">
+          <h4>Golf</h4>
+          <a href="https://www.castinegolfclub.com/golf-info/">Course Info</a>
+          <a href="https://www.castinegolfclub.com/lessons-clinics/">Lessons & Clinics</a>
+          <a href="https://www.castinegolfclub.com/golf-rates/">Rates</a>
+          <a href="https://www.castinegolfclub.com/tournaments-events/">Tournaments</a>
+          <a href="https://www.castinegolfclub.com/golf-calendar/">Golf Calendar</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tennis & Yacht</h4>
+          <a href="https://www.castinegolfclub.com/tennis-info/">Tennis Info</a>
+          <a href="https://www.castinegolfclub.com/yacht-club/">Yacht Club</a>
+          <a href="https://www.castinegolfclub.com/lessons-clinics/">Lessons & Clinics</a>
+          <a href="https://www.castinegolfclub.com/castine-classic-yacht-race/">Castine Classic</a>
+          <a href="https://www.castinegolfclub.com/visiting-the-club/">Visiting Yachts</a>
+        </div>
+        <div class="footer-col">
+          <h4>Members</h4>
+          <a href="https://www.castinegolfclub.com/members-only/">Member Login</a>
+          <a href="https://www.castinegolfclub.com/shop/">Pay Dues</a>
+          <a href="https://app.courtreserve.com/Online/Portal/Index/9745">Book a Lesson</a>
+          <a href="https://www.castinegolfclub.com/memberships/">Memberships</a>
+          <a href="https://www.castinegolfclub.com/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Castine Golf Club. All rights reserved.</div>
+        <div class="footer-address">200 Battle Ave, Castine, ME 04421 · <a href="tel:2073268844" style="color:rgba(255,255,255,0.5)">207-326-8844</a> · <a href="mailto:info@castinegolfclub.com" style="color:rgba(255,255,255,0.5)">info@castinegolfclub.com</a></div>
+        <div style="display:flex;gap:16px;margin-top:8px;">
+          <a href="https://www.facebook.com/CastineGolfClub/" target="_blank" style="color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.08em;">FACEBOOK</a>
+          <a href="https://www.instagram.com/castine.golf.club/" target="_blank" style="color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.08em;">INSTAGRAM</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Nav scroll
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hero bg subtle load animation
+    document.getElementById('heroBg').classList.add('loaded');
+
+    // Calendar switcher
+    const CALS = {
+      full: {
+        title: 'Full Club Calendar', sub: 'All upcoming club events',
+        src: 'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&title=Castine%20Golf%20Club%20Calendar&src=a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com&src=c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com&src=3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com&src=9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com&color=%230B8043&color=%233F51B5&color=%238E24AA&color=%23F6BF26'
+      },
+      golf: {
+        title: 'Golf Calendar', sub: 'Golf events, tournaments & programming',
+        src: 'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&title=Golf%20Calendar&src=a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com&color=%230B8043'
+      },
+      tennis: {
+        title: 'Tennis Calendar', sub: 'Matches, lessons, clinics & tennis events',
+        src: 'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&title=Tennis%20Calendar&src=9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com&color=%23F6BF26'
+      },
+      yacht: {
+        title: 'Yacht Calendar', sub: 'Races, sailing programs & waterfront events',
+        src: 'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&title=Yacht%20Calendar&src=c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com&color=%233F51B5'
+      },
+      social: {
+        title: 'Social Calendar', sub: 'Dinners, gatherings & social events',
+        src: 'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&title=Social%20Calendar&src=3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com&color=%238E24AA'
+      }
+    };
+
+    // Homepage calendar tab switching
+    const HP_CALS = {
+      full: { title:'Full Club Calendar', sub:'All upcoming club events', src:'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&src=a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com&src=c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com&src=3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com&src=9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com&color=%230B8043&color=%233F51B5&color=%238E24AA&color=%23F6BF26' },
+      golf: { title:'Golf Calendar', sub:'Golf events, tournaments & programming', src:'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&src=a5cb74e7a570a209ec637ed649bbb60f35cf49d7abd7549aa890470c3c41ce4f%40group.calendar.google.com&color=%230B8043' },
+      tennis: { title:'Tennis Calendar', sub:'Matches, lessons, clinics & tennis events', src:'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&src=9eb987bbfe8d5ee4943694f4e93f0e6df5e09714ea67fb36f3aebee89388919e%40group.calendar.google.com&color=%23F6BF26' },
+      yacht: { title:'Yacht Calendar', sub:'Races, sailing programs & waterfront events', src:'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&src=c834ebd92525d3e2a001a8a2fea0b8c60ac8ef77fa69cc872b5c4bf4b107c5f0%40group.calendar.google.com&color=%233F51B5' },
+      social: { title:'Social Calendar', sub:'Dinners, gatherings & social events', src:'https://calendar.google.com/calendar/embed?height=860&wkst=1&ctz=America%2FNew_York&src=3521ca84e002b30b0dc4608accc34deb7ae34f34e9c92684ef5fc7a3a6513546%40group.calendar.google.com&color=%238E24AA' }
+    };
+
+    function hpSwitchCal(key, tabEl) {
+      document.getElementById('hpCalFrame').style.display = 'block';
+      document.querySelector('.cal-frame-header').style.display = 'block';
+      document.getElementById('hpPrintPanel').style.display = 'none';
+      const c = HP_CALS[key];
+      if (!c) return;
+      document.getElementById('hpCalFrame').src = c.src;
+      document.getElementById('hpCalTitle').textContent = c.title;
+      document.getElementById('hpCalSub').textContent = c.sub;
+      document.querySelectorAll('.cal-tab').forEach(t => t.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+    }
+
+    function hpSwitchToPrint(tabEl) {
+      document.getElementById('hpCalFrame').style.display = 'none';
+      document.querySelector('.cal-frame-header').style.display = 'none';
+      document.getElementById('hpPrintPanel').style.display = 'block';
+      document.querySelectorAll('.cal-tab').forEach(t => t.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+    }
+
+    function hpClosePrint() {
+      document.getElementById('hpPrintPanel').style.display = 'none';
+      document.getElementById('hpCalFrame').style.display = 'block';
+      document.querySelector('.cal-frame-header').style.display = 'block';
+      document.querySelectorAll('.cal-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('hp-tab-full').classList.add('active');
+    }
+
+    // Click outside print panel to close
+    document.addEventListener('click', function(e) {
+      const panel = document.getElementById('hpPrintPanel');
+      const tabBtn = document.getElementById('hp-tab-print');
+      if (panel && panel.style.display !== 'none') {
+        if (!panel.contains(e.target) && e.target !== tabBtn) hpClosePrint();
+      }
+    });
+
+    function hpToggleDropdown() {
+      const dd = document.getElementById('hpFullDropdown');
+      dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+    }
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('[onclick="hpToggleDropdown()"]') && !e.target.closest('#hpFullDropdown')) {
+        const dd = document.getElementById('hpFullDropdown');
+        if (dd) dd.style.display = 'none';
+      }
+    });
+
+    // Homepage individual calendar picker
+    const hpChecks = document.querySelectorAll('.hp-pick-check');
+    const hpPickGoogle = document.getElementById('hpPickGoogle');
+    const hpPickApple = document.getElementById('hpPickApple');
+
+    function hpUpdatePicker() {
+      const selected = [...hpChecks].filter(c => c.checked);
+      if (selected.length === 0) { hpPickGoogle.style.display='none'; hpPickApple.style.display='none'; return; }
+      const gLinks = selected.map(c => 'https://calendar.google.com/calendar/render?cid=' + c.dataset.google + '%40group.calendar.google.com');
+      hpPickGoogle.href = gLinks[0]; hpPickGoogle.dataset.extra = JSON.stringify(gLinks.slice(1)); hpPickGoogle.style.display = 'block';
+      const iLinks = selected.map(c => 'https://calendar.google.com/calendar/ical/' + c.dataset.ical + '/public/basic.ics');
+      hpPickApple.href = iLinks[0]; hpPickApple.dataset.extra = JSON.stringify(iLinks.slice(1)); hpPickApple.style.display = 'block';
+    }
+    hpChecks.forEach(c => c.addEventListener('change', hpUpdatePicker));
+    function hpHandleMulti(e) {
+      const extra = JSON.parse(this.dataset.extra || '[]');
+      extra.forEach((url, i) => setTimeout(() => window.open(url, '_blank'), (i+1)*500));
+    }
+    hpPickGoogle.addEventListener('click', hpHandleMulti);
+    hpPickApple.addEventListener('click', hpHandleMulti);
+
+    // Weekly bulletin feed
+    const FEED_URL = "https://script.google.com/macros/s/AKfycbxw51jE2G5i0k1OPNtBGY9x8FEUfh2EMsVCSrbcbHrc1NJblUgIEovP4JdITBJKCvy8/exec";
+
+    function parseDate(str, allDay) {
+      if (allDay) {
+        const [y,m,d] = str.split('T')[0].split('-').map(Number);
+        return new Date(y, m-1, d);
+      }
+      return new Date(str);
+    }
+
+    function fmtTime(start, end, allDay) {
+      if (allDay) return 'All Day';
+      const s = parseDate(start, false);
+      const e = parseDate(end, false);
+      return s.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    }
+
+    function getAccent(title='') {
+      const t = title.toLowerCase();
+      if (t.includes('golf') || t.includes('⛳')) return 'golf';
+      if (t.includes('tennis') || t.includes('🎾')) return 'tennis';
+      if (t.includes('yacht') || t.includes('harbor') || t.includes('sail') || t.includes('⚓')) return 'yacht';
+      if (t.includes('social') || t.includes('dinner') || t.includes('dining') || t.includes('🍷')) return 'social';
+      return '';
+    }
+
+    function loadBulletin() {
+      window._cgcFeed = function(events) {
+        processBulletin(events);
+      };
+      const script = document.createElement('script');
+      script.src = FEED_URL + '?callback=_cgcFeed';
+      script.onerror = function() {
+        const upcomingEl = document.getElementById('stripUpcoming');
+        if (upcomingEl) upcomingEl.innerHTML = '<span class="strip-loading">Unable to load events right now.</span>';
+      };
+      document.head.appendChild(script);
+    }
+
+    function processBulletin(events) {
+      try {
+        const upcomingEl = document.getElementById('stripUpcoming');
+        const colors = { golf:'#0B8043', tennis:'#c9a100', yacht:'#2d4db5', social:'#7b1fa2' };
+        const now = new Date();
+        const todayMidnight = new Date(now); todayMidnight.setHours(0,0,0,0);
+        const end = new Date(now);
+        end.setDate(now.getDate() + 7);
+        end.setHours(23, 59, 59, 999);
+
+        const filtered = (Array.isArray(events) ? events : [])
+          .filter(ev => {
+            const d = parseDate(ev.start, ev.allDay);
+            return d >= todayMidnight && d <= end;
+          })
+          .sort((a, b) => parseDate(a.start, a.allDay) - parseDate(b.start, b.allDay));
+
+        if (filtered.length === 0) {
+          upcomingEl.innerHTML = `
+            <span class="strip-col-label">Next 7 Days</span>
+            <div class="strip-loading">No events scheduled in the next 7 days.</div>`;
+          return;
+        }
+
+        upcomingEl.innerHTML = `
+          <span class="strip-col-label">Next 7 Days</span>
+          <div class="strip-up-events">
+            ${filtered.map(ev => {
+              const d = parseDate(ev.start, ev.allDay);
+              const dayName = d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+              const dayNum = d.toLocaleDateString('en-US', { day: 'numeric' });
+              const accent = getAccent(ev.title);
+              const barColor = colors[accent] || 'var(--line)';
+              const time = fmtTime(ev.start, ev.end, ev.allDay);
+              const isToday = d.toDateString() === now.toDateString();
+              const dayLabel = isToday ? 'TODAY' : `${dayName} ${dayNum}`;
+              return `<div class="strip-up-item">
+                <div class="strip-up-bar" style="background:${barColor}"></div>
+                <span class="strip-up-date">${dayLabel}</span>
+                <span class="strip-up-name">${ev.title}${time ? ` · ${time}` : ''}</span>
+              </div>`;
+            }).join('')}
+          </div>`;
+
+        const list = document.getElementById('bulletinList');
+        if (list) {
+          list.innerHTML = filtered.map(ev => {
+            const d = parseDate(ev.start, ev.allDay);
+            const dayName = d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase();
+            const dayNum = d.toLocaleDateString('en-US',{day:'numeric'});
+            const time = fmtTime(ev.start, ev.end, ev.allDay);
+            const accent = getAccent(ev.title);
+            return `
+              <div class="bulletin-item">
+                <div class="bulletin-date">
+                  <div class="bulletin-date-day">${dayName}</div>
+                  <div class="bulletin-date-num">${dayNum}</div>
+                </div>
+                <div class="bulletin-event ${accent}">
+                  <div class="bulletin-event-time">${time}</div>
+                  <div class="bulletin-event-title">${ev.title}</div>
+                  <div class="bulletin-event-loc">${ev.location || ''}</div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      } catch(e) {
+        const upcomingEl = document.getElementById('stripUpcoming');
+        if (upcomingEl) upcomingEl.innerHTML = '<span class="strip-loading">Unable to load events right now.</span>';
+      }
+    }
+
+    loadBulletin();
+
+    // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+   
